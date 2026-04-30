@@ -14,9 +14,24 @@ pip install -r requirements.txt
 # Masaüstü arayüzü (Tkinter)
 python main.py
 
+# Web arayüzü — telefon + PC erişimi (aynı Wi-Fi ağında)
+python main.py --web
+
 # Komut satırı arayüzü
 python main.py --cli
 ```
+
+### Web Arayüzü (Telefon Erişimi)
+
+`python main.py --web` komutunu çalıştırdığınızda terminal şunu gösterir:
+
+```
+Bilgisayar  : http://localhost:5000
+Telefon/LAN : http://192.168.1.xx:5000
+```
+
+Telefonunuzdan tarayıcıyı açıp `http://192.168.1.xx:5000` adresine gidin.
+Telefon ve bilgisayarın **aynı Wi-Fi ağında** olması yeterli, kurulum gerekmez.
 
 ## Proje Yapısı
 
@@ -29,6 +44,10 @@ rsa_vault/
 ├── gui/
 │   ├── desktop_app.py   ← Tkinter masaüstü arayüzü
 │   └── cli.py           ← Komut satırı arayüzü
+├── web/
+│   ├── server.py        ← Flask API sunucusu
+│   └── static/
+│       └── index.html   ← Mobil uyumlu web arayüzü
 ├── data/                ← vault.json, config.json (otomatik oluşur)
 └── keys/                ← private_key.pem, public_key.pem (otomatik oluşur)
 ```
